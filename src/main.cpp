@@ -117,18 +117,18 @@ bool DrawButton(Rectangle rect, const char* text, int fontSize, Color baseColor,
     Vector2 mousePos = GetMousePosition();
     bool hovered = CheckCollisionPointRec(mousePos, rect);
     
-    // Draw button background (change color if hovered)
+    
     DrawRectangleRounded(rect, 0.3f, 4, hovered ? hoverColor : baseColor);
     DrawRectangleRoundedLinesEx(rect, 0.3f, 4, 3, darkGreen); // Border
     
-    // Center the text inside the button
+    
     int textWidth = MeasureText(text, fontSize);
     int textX = rect.x + (rect.width - textWidth) / 2;
     int textY = rect.y + (rect.height - fontSize) / 2;
     
     DrawText(text, textX, textY, fontSize, textColor);
     
-    // Return true only if clicked
+    
     return hovered && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
@@ -364,7 +364,7 @@ public:
     bool LoadGame(){
         ifstream loadFile("savegame.txt");
         if(!loadFile.is_open()){
-            return false; // check if save file exits or not
+            return false; 
         }
 
         //load variables
