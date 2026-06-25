@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <vector>
 #include <unordered_set>
+#include <cstdio>
 
 
 using namespace std;
@@ -527,6 +528,7 @@ int main(){
             case STATE_MENU:{
                 if (DrawButton(newGameBtn, "NEW GAME", 22, darkGreen, green, WHITE)) {
                     game.Reset();
+                    remove("savegame.txt");
                     currentState = STATE_GAMEPLAY;
                     showLoadError = false;
                 }
